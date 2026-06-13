@@ -1,0 +1,80 @@
+# Video Transcription Based Retrieval-Augmented System For Threat Intelligence
+
+An advanced Retrieval-Augmented Generation (RAG) framework that leverages automated speech transcription, local semantic vector retrieval, and Large Language Model (LLM) reasoning to perform real-time threat detection, thematic analysis, risk scoring, and threat categorization over long-form video content.
+
+---
+
+## 🚀 Features & Core Capabilities
+* **Isolated Single-Video Scope:** Automatically clears out old indexed items upon every fresh ingestion run, guaranteeing that the local LLM evaluates insights derived strictly from your most recently targeted video.
+* **Semantic Split Chunking:** Utilizes high-dimensional sentence embedding boundaries via `sentence-transformers` rather than generic character length thresholds, ensuring context blocks remain coherent.
+* **Unified Pipeline Automation (`main.py`):** Automatically drives the entire processing flow—from passing a raw YouTube URL to querying an interactive analytics engine terminal session—in a single execution run.
+* **Rigorous Threat Metrics Matrix:** Delivers a structured triage posture at the top of every analytics query, featuring an explicit single-word Threat Category, an operational 5-tier Risk Level designation, and a granular 1-10 severity index value.
+* **Zero Trust Data Privacy:** Relies entirely on local weights (`Whisper`, `SentenceTransformers`, and `Ollama`) to ensure sensitive threat indicators, corporate parameters, and strategic internal data items never leave your local workspace.
+
+---
+
+## 🛠️ Architecture & Data Lifecycle Diagram
+
+1. **Ingest Tracker (`yt_dlp`):** Pulls targeted digital streaming feeds locally into dedicated MP4 video files.
+2. **Signal Isolator (`FFmpeg`):** Demuxes raw media to extract the acoustic profile, normalized cleanly down to single-channel 16,000 Hz linear PCM WAV structures.
+3. **Speech-to-Text Translation (`Whisper`):** Performs deep acoustic mapping to produce a timestamped raw JSON transcript.
+4. **Thematic Boundary Analyzer (`SentenceTransformers`):** Calculates cosine distance spikes across sequential blocks to create contextual data chunks.
+5. **Vector Ingestion (`ChromaDB`):** Flushes out old data stores and indexes new structural text embeddings alongside their exact temporal (timestamp) metadata.
+6. **Reasoning Layer (`Ollama/Llama3`):** Synthesizes contextual vectors against analytical inquiries to generate timestamp-attributed intelligence reports.
+
+---
+
+## 📦 Prerequisites & System Installation
+
+### 1. Hardware Requirements & External Tools
+* **FFmpeg:** Ensure `ffmpeg` is fully installed on your host system and available on your system path environment variables.
+* **Ollama Daemon Engine:** Download and set up the background inference framework from [ollama.com](https://ollama.com).
+
+Once Ollama is installed, launch a terminal window and pull down the required target reasoning model:
+```bash
+ollama run llama3
+
+
+pip install yt-dlp ffmpeg-python openai-whisper torch sentence-transformers chromadb ollama numpy
+
+📂 System Directory Structure
+Ensure your workspace directory layout conforms precisely to the following localized relative setup scheme:
+
+Rag_Based_Threat_Intel/
+│
+├── data/                               # Automatically generated asset directories
+│   ├── videos/                         # Storage for temporary raw MP4 downloads
+│   ├── audios/                         # Extracted mono 16kHz WAV files
+│   ├── transcripts/                    # Raw Whisper JSON transcripts
+│   ├── chunks/                         # Semantically split JSON data chunks
+│   └── vector_db/                      # Persistent ChromaDB system files
+│
+├── utils/                              # Modular core pipeline modules
+│   ├── __init__.py                     # Package construction file
+│   ├── downloader.py                   # Handles yt_dlp video downloads
+│   ├── audio_extractor.py              # Dispatches FFmpeg processing logic
+│   ├── transcriber.py                  # Drives local Whisper transcriptions
+│   ├── semantic_chunker.py             # Generates semantic similarity splits
+│   └── vector_store.py                 # Handles ChromaDB schemas and data ingestion
+│
+├── config.py                           # App-wide global relative paths & configurations
+├── threat_intel_engine.py              # Handles database queries & Ollama prompting
+└── main.py                             # The unified top-level execution interface
+
+
+🎮 Execution Strategy & Operational Guidelines
+1. Initialize your local terminal application window or command prompt, pointing into your designated root workspace location.
+
+2. Fire up the central pipeline manager using the command below:
+
+			Bash:
+				python main.py
+3. Input your target YouTube URL stream when prompted.
+
+4. Once processing finishes, the app will drop you directly into an interactive query loop. You can test your index using highly context-dependent threat hunting prompts such as:
+
+	4.a > "Which specific countries are mentioned in the geopolitical conflict, and who was identified as responsible?"
+
+	4.b > "What structural financial vectors or software system vulnerabilities are outlined in this transcript?"
+
+5. Type exit or quit to break the terminal session loops safely at any time.
